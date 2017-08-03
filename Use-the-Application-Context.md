@@ -34,7 +34,7 @@ $obj = app()->create(MyClass::class, [1, 2, 3]);
 
 ### singleton($id, $className, $arguments)
 
-This will create a new object instance, exactly **ONE** instance of this object will be in the Container. If it's already present, it won't be re-instantiated and the older instance will be returned. The ``$id`` is an unique identifier for this object. ``$arguments`` is passed to the class constructor, and it can be both a single value or an array of values. Example:
+This will create a new object instance, exactly **ONE** for this object will be in the Container. If it's already present, it won't be re-instantiated and the older instance will be returned. The ``$id`` is an unique identifier for this object. ``$arguments`` is passed to the class constructor, and it can be both a single value or an array of values. Example:
 
 ```php
 $obj = app()->singleton('obj1', MyClass::class, 1);
