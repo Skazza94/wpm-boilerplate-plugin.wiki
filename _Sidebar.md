@@ -1,1 +1,0 @@
-[Home](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki)
