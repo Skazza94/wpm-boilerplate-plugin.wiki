@@ -1,6 +1,6 @@
-Module creation is the core feature of this framework. It has been designed to be easy and intuitive as much as possible.
+Modules are the core feature of this framework. They have been designed to be easy and intuitive as much as possible.
 
-Everything starts with the creation of a subfolder in the ``modules`` folder of the plugin.
+To add a new Module, you need to create a subfolder in the ``modules`` folder of the plugin.
 
 For example, let's create an ``Hello`` module, which prints 'Hello World' when the page is loaded. Directory structure should be this one now:
 
