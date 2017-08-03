@@ -1,12 +1,11 @@
 ### Access a Service Instance
-
+Example:
 ```php
-$service = app('serviceId');
-/* For example */
-$service = app('config'); /* Will return the Config Service Instance. */
+$service = app()->get('config');
+//or
+$service = app('config');
 ```
-
-Of course you need to know the Service Identifier, current identifiers are:
+Both will return the Config Service Instance. Of course you need to know each Service Identifier. Current identifiers are:
 - **config**: Config Service
 - **cache**: Cache Service
 - **cron**: Cron Service, this should not be used outside the Cron Tasks registration
@@ -16,3 +15,39 @@ Of course you need to know the Service Identifier, current identifiers are:
 - **url**: Url Service, WordPress specific
 - **view**: View Service
 - **wp**: WordPress Service, almost useless now
+
+If you create a new Service, it can be retrieved using its own identifier.
+
+## Create Objects
+
+You can easily create objects, which are inserted into the Container and lazy loaded.
+
+### create($className, $arguments)
+
+This will create a new object instance. ``$arguments`` are passed to the class constructor, and it can be both a single value or an array of values. Example:
+
+```php
+$obj = app()->create(MyClass::class, 1);
+//or
+$obj = app()->create(MyClass::class, [1, 2, 3]);
+```
+
+### singleton($id, $className, $arguments)
+
+This will create a new object instance, exactly **ONE** instance of this object will be in the Container. If it's already present, it won't be re-instantiated and the older instance will be returned. The ``$id`` is an unique identifier for this object. ``$arguments`` are passed to the class constructor, and it can be both a single value or an array of values. Example:
+
+```php
+$obj = app()->singleton('obj1', MyClass::class, 1);
+//or
+$obj = app()->singleton('obj1', MyClass::class, [1, 2, 3]);
+```
+
+The ``$id`` can be used to retrieve the instance from the Container with the ``get`` method.
+
+### Get the plugin root path
+
+If you need the plugin root path for any reason, you can retrieve it from the App Context:
+
+```php
+$path = app()->getRootPath();
+```
