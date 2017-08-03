@@ -1,5 +1,3 @@
-## Welcome to the **WordPress Modular** wiki!
-
 ### **Application Context**
   * Access the Application Context
   * Use the Application Context
