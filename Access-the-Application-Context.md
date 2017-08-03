@@ -9,8 +9,10 @@ It's created immediately when the plugin is loaded and it can be used to get/reg
 You can use the ``app`` helper function to access the Application Context global instance.
 
 ```php
-$appCtx = app(); /* Will return the Application Context instance, from where you can call its methods. */
+$appCtx = app();
 ```
+Will return the Application Context instance, from where you can call its methods.
+
 **$app attribute**
 
 Both Modules and Services save an ``$app`` private attribute in their class which holds the Application Context reference. This is instantiated when the object is created.
