@@ -34,4 +34,4 @@ Some guidelines:
 - When you know that a class will contain methods that will act as WP hooks, it must extend the ``WPModular\Foundation\Modules\Module`` class.
 - Methods that will be hooked to WP actions, must have public visibility.
 
-Next step is to create a ``config.yml`` file in the ``Hello`` folder, where we'll declare all the WP Hooks.
+[Next step](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/config.yml-syntax) is to create a ``config.yml`` file in the ``Hello`` folder, where we'll declare all the WP Hooks.
