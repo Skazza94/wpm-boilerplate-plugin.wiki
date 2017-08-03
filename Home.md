@@ -1,7 +1,7 @@
 Welcome to the WordPress Modular wiki!
 
 ### **Application Context**
-  * Access the Application Context
+  * [Access the Application Context](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Access-the-Application-Context)
   * Use the Application Context
 
 ### **Modules**
