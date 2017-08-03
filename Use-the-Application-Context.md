@@ -42,7 +42,7 @@ $obj = app()->singleton('obj1', MyClass::class, 1);
 $obj = app()->singleton('obj1', MyClass::class, [1, 2, 3]);
 ```
 
-The ``$id`` can be used to retrieve the instance from the Container with the ``get`` method.
+The ``$id`` can be used to retrieve the instance from the Container with the ``get`` method explained above.
 
 ### Get the plugin root path
 
