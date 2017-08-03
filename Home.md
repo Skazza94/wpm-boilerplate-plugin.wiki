@@ -5,8 +5,8 @@ Welcome to the WordPress Modular wiki!
   * [Use the Application Context](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Use-the-Application-Context)
 
 ### **Modules**
-  * Create a Module
-  * ``config.yml`` syntax
+  * [Create a Module](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Create-a-Module)
+  * [config.yml syntax](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/config.yml-syntax)
   * Create and use a ``ModuleProvider``
 
 ### **Services**
