@@ -8,7 +8,6 @@ $service = app('config');
 Both will return the Config Service Instance. Of course you need to know each Service Identifier. Current identifiers are:
 - **config**: Config Service
 - **cache**: Cache Service
-- **cron**: Cron Service, this should not be used outside the Cron Tasks registration
 - **env**: Environment Service, uses DotEnv
 - **filesystem**: Filesystem Service
 - **l10n**: Localization Service
