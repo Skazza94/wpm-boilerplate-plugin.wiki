@@ -2,7 +2,7 @@ Modules are the core feature of this framework. They have been designed to be ea
 
 To add a new Module, you need to create a subfolder in the ``modules`` folder of the plugin.
 
-For example, let's create an ``Hello`` module, which prints 'Hello World' when the page is loaded. Directory structure should be this one now:
+For example, let's create an ``Hello`` module, which prints "Hello {$name}" when the page is loaded. Directory structure should be this one now:
 
 ```
 plugin
@@ -23,9 +23,16 @@ use WPModular\Foundation\Modules\Module;
 
 class HelloModule extends Module
 {
+    private $name = null;
+
+    public function __construct($name)
+    {
+        $this->name = $name;
+    }    
+
     public function printHello()
     {
-        echo 'Hello World!';
+        echo "Hello {$this->name}!";
     }
 }
 ```
