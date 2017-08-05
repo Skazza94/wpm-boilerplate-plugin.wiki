@@ -123,7 +123,6 @@ In the following section, all supported hooks are explained, with all supported 
     properties:
       - "Skazza"
   # .. or Procedural Way ..
-    function: "printHello"
   tags:
     - { tag: "my_cron_task", interval: "daily @ 03:00", priority: 999, args: 1 }
 ```
