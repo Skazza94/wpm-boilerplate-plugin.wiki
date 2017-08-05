@@ -90,8 +90,7 @@ In the following section, all supported hooks are explained, with all supported 
     - "bootstrap"
   media: "all"
 ```
-- Same as a script hook, the main difference is the ``media`` property
-  - ``media``: the media for which this stylesheet has been defined. Accepts media types like ``all``, ``print`` and ``screen``, or media queries like ``(orientation: portrait)`` and ``(max-width: 640px)`` (optional, default ``all``)
+- Same as a script hook, the main difference is the ``media`` property: the media for which this stylesheet has been defined. Accepts media types like ``all``, ``print`` and ``screen``, or media queries like ``(orientation: portrait)`` and ``(max-width: 640px)`` (optional, default ``all``)
 
 ### Do an action on plugin's activation
 ```yaml
@@ -103,7 +102,7 @@ In the following section, all supported hooks are explained, with all supported 
 ```
 
 - Almost the same as an action hook. Except for the ``tags`` property
-  - Only ``type`` and ``handler`` are required here
+- Only ``type`` and ``handler`` are required here
 
 ### Do an action on plugin's deactivation
 ```yaml
@@ -129,8 +128,8 @@ In the following section, all supported hooks are explained, with all supported 
     - { tag: "my_cron_task", interval: "daily @ 03:00", priority: 999, args: 1 }
 ```
 
-- Almost the same as an action hook
+- Almost the same as an action hook:
   - ``type`` is ``cron``
   - Each ``tags`` entry has an ``interval`` property: how often the event should reoccur (required, valid values ``hourly``, ``twicedaily``, ``daily``)
       - Valid values can be followed by a `` @ HH:mm`` (24h format) which is when execute the cron for the first time. If omitted, current timestamp will be used.   
-      - New intervals can by registered in the Cron Manager, using this function.
+      - New intervals can be registered in the Cron Manager, using this function.
