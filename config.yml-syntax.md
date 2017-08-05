@@ -14,25 +14,24 @@ In the following section, all supported hooks are explained, with all supported 
     method: "printHello"
     properties:
       - "Skazza"
+  # .. or Procedural Way ..
+    function: "printHello"
   tags:
-    - { tag: "init", priority: 999, args: 0 }
+    - { tag: "init", priority: 999, args: 1 }
 ```
 
 - ``type``: type of hook to handle, ``action`` in this case (**ALWAYS** required)
-- ``handler``: class (with constructor args)/method or function which will be executed when the hook is triggered (required)
-  - ``properties``: array with all the values which will be passed to the class constructor (only valid when using class/method) (optional)
-- ``tags``: holds all the WordPress or custom tags which you want to connect to that handler. All its parameters are the same of the **add_action** function (required)
-
-If we want to use a function instead of a class to handle the specific hook:
-```yaml
-- type: "action"
-  handler:
-    function: "printHello"
-  tags:
-    - { tag: "init", priority: 999, args: 0 }
-```
-
-- ``handler`` should have a ``function`` property which will hold the function name
+- ``handler``: action which will be executed when the hook is triggered (required)
+  - OOP-way:
+    - ``class``: class name which will handle the action, without the base namespace (required)
+    - ``method``: method name which will be executed (required)
+    - ``properties``: array with values that should be passed to the class constructor (as single values) (optional)
+  - Procedural way
+    - ``function``: holds the function name to execute
+- ``tags``: array that holds all the WordPress or custom tags (required)
+  - ``tag``: name of the action to which the handler is hooked (required)
+  - ``priority``: used to specify the order in which the functions associated with a particular action are executed. Lower numbers correspond with earlier execution, and functions with the same priority are executed in the order in which they were added to the action (optional, default ``10``)
+  - ``args``: the number of arguments the function accepts (optional, default ``1``)
 
 ### Add a Filter (add_filter)
 ```yaml
@@ -50,6 +49,7 @@ If we want to use a function instead of a class to handle the specific hook:
     method: "printHello"
     properties:
       - "Skazza"
+  # .. or Procedural Way ..
   tags:
     - { tag: "print_hello" }
 ```
@@ -72,8 +72,8 @@ If we want to use a function instead of a class to handle the specific hook:
   infooter: true
 ```
 - ``id``: script identifier, will we be used to populate the id HTML tag (required)
-- ``url``: script path, which will start from the plugin's root folder (required)
-- ``dependencies``: array with all the script dependencies. They should be registered before the script that will use them (optional)
+- ``url``: script path, which will automatically start from the plugin's root folder (required)
+- ``dependencies``: array with all the script dependencies. They should be registered by other hooks before of the script that will use them (optional)
 - ``pages``: array which holds where we want to print the script (optional, default ``frontend``. But only ``frontend``, ``admin``, ``login`` values are allowed)
 - ``infooter``: boolean used if we want to enqueue the script before ``</body>`` instead of in the ``<head>`` (optional, default ``false``)
 
@@ -91,7 +91,7 @@ If we want to use a function instead of a class to handle the specific hook:
   media: "all"
 ```
 - Same as a script hook, the main difference is the ``media`` property
-- ``media``: the media for which this stylesheet has been defined. Accepts media types like 'all', 'print' and 'screen', or media queries like '(orientation: portrait)' and '(max-width: 640px)' (optional, default ``all``)
+  - ``media``: the media for which this stylesheet has been defined. Accepts media types like ``all``, ``print`` and ``screen``, or media queries like ``(orientation: portrait)`` and ``(max-width: 640px)`` (optional, default ``all``)
 
 ### Do an action on plugin's activation
 ```yaml
@@ -99,10 +99,11 @@ If we want to use a function instead of a class to handle the specific hook:
   handler:
     class: "Hello\\HelloModule"
     method: "printHello"
+  # .. or Procedural Way ..
 ```
 
 - Almost the same as an action hook. Except for the ``tags`` property
-- Only ``type`` and ``handler`` are required here
+  - Only ``type`` and ``handler`` are required here
 
 ### Do an action on plugin's deactivation
 ```yaml
@@ -110,5 +111,26 @@ If we want to use a function instead of a class to handle the specific hook:
   handler:
     class: "Hello\\HelloModule"
     method: "printHello"
+  # .. or Procedural Way ..
 ```
 - Only ``type`` changes, everything else is the same as an activation hook
+
+### Add a Cron Task
+```yaml
+- type: "cron"
+  handler:
+    class: "Hello\\HelloModule"
+    method: "printHello"
+    properties:
+      - "Skazza"
+  # .. or Procedural Way ..
+    function: "printHello"
+  tags:
+    - { tag: "my_cron_task", interval: "daily @ 03:00", priority: 999, args: 1 }
+```
+
+- Almost the same as an action hook
+  - ``type`` is ``cron``
+  - Each ``tags`` entry has an ``interval`` property: how often the event should reoccur (required, valid values ``hourly``, ``twicedaily``, ``daily``)
+      - Valid values can be followed by a `` @ HH:mm`` (24h format) which is when execute the cron for the first time. If omitted, current timestamp will be used.   
+      - New intervals can by registered in the Cron Manager, using this function.
