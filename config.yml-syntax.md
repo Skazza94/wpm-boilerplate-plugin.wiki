@@ -6,7 +6,7 @@ This file will contain all WordPress hooks using a dichiarative approach, which 
 
 In the following section, all supported hooks are explained, with all supported parameters (for example purposes, the ``HelloModule`` will be used).
 
-### add_action's YAML version
+### Add an Action (add_action)
 ```yaml
 - type: "action"
   handler:
@@ -34,7 +34,7 @@ If we want to use a function instead of a class to handle the specific hook:
 
 - ``handler`` should have a ``function`` property which will hold the function name
 
-### add_filter's YAML version
+### Add a Filter (add_filter)
 ```yaml
 - type: "filter"
   #... same as action
@@ -42,7 +42,7 @@ If we want to use a function instead of a class to handle the specific hook:
 
 - Only ``type`` changes, everything else is the same as an action hook
 
-### add_shortcode's YAML version
+### Add a Shortcode (add_shortcode)
 ```yaml
 - type: "shortcode"
   handler:
@@ -58,7 +58,7 @@ If we want to use a function instead of a class to handle the specific hook:
 - ``args`` and ``priority`` are disabled here
 - If the shortcode has parameters, check how to handle them [here](https://developer.wordpress.org/reference/functions/add_shortcode/)
 
-### Enqueue a script
+### Enqueue a Script
 ```yaml
 - type: "script"
   id: "script-id"
@@ -75,9 +75,9 @@ If we want to use a function instead of a class to handle the specific hook:
 - ``url``: script path, which will start from the plugin's root folder (required)
 - ``dependencies``: array with all the script dependencies. They should be registered before the script that will use them (optional)
 - ``pages``: array which holds where we want to print the script (optional, default ``frontend``. But only ``frontend``, ``admin``, ``login`` values are allowed)
-- ``infooter``: boolean used if we want to enqueue the script before </body> instead of in the <head> (optional, default ``false``)
+- ``infooter``: boolean used if we want to enqueue the script before ``</body>`` instead of in the ``<head>`` (optional, default ``false``)
 
-### Enqueue a style
+### Enqueue a Style
 ```yaml
 - type: "style"
   id: "style-id"
@@ -90,5 +90,25 @@ If we want to use a function instead of a class to handle the specific hook:
     - "bootstrap"
   media: "all"
 ```
-- Same as a script hook, the main difference is the ``media`` property.
+- Same as a script hook, the main difference is the ``media`` property
 - ``media``: the media for which this stylesheet has been defined. Accepts media types like 'all', 'print' and 'screen', or media queries like '(orientation: portrait)' and '(max-width: 640px)' (optional, default ``all``)
+
+### Do an action on plugin's activation
+```yaml
+- type: "activation"
+  handler:
+    class: "Hello\\HelloModule"
+    method: "printHello"
+```
+
+- Almost the same as an action hook. Except for the ``tags`` property
+- Only ``type`` and ``handler`` are required here
+
+### Do an action on plugin's deactivation
+```yaml
+- type: "deactivation"
+  handler:
+    class: "Hello\\HelloModule"
+    method: "printHello"
+```
+- Only ``type`` changes, everything else is the same as an activation hook
