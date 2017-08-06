@@ -17,6 +17,8 @@ Inside this folder, we'll create a single ``HelloModule`` class for this Module,
 All those classes dont't have any sign of WordPress hooks.
 
 ```php
+<?php
+
 namespace WPModular\Modules\Hello;
 
 use WPModular\Foundation\Modules\Module;
