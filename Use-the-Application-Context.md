@@ -51,7 +51,7 @@ If you need the plugin root path for any reason, you can retrieve it from the Ap
 $path = app()->getRootPath();
 ```
 
-## Check plugin status
+## Check Application status
 
 If you need to check whether the plugin has been fully bootstrapped or not, you can use:
 
