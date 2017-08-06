@@ -7,7 +7,7 @@ Welcome to the WordPress Modular wiki!
 ### **Modules**
   * [Create a Module](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Create-a-Module)
   * [config.yml syntax](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/config.yml-syntax)
-  * Create and use a ``ModuleProvider``
+  * [Create and use a Module Provider](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Create-and-use-a-Module-Provider)
 
 ### **Services**
   * Use WPM services (functions and helpers)
