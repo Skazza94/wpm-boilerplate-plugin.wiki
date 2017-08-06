@@ -3,7 +3,7 @@ Module Providers have been designed to load Modules from a path which is differe
 ### Example
 For example, we've a bunch of Modules which we use in a lot of projects. We can create a Composer package which wraps them, so we can easily include them in other projects and fix things in just one place.
 
-But how can we load those Modules in the Composer package? Using a **Module Provider** of course!
+But how can we load those Modules from the Composer package? Using a **Module Provider** of course!
 
 Let's use our beautiful ``HelloModule`` as example. Want to use it on other projects, so we create a Composer package, with this directory structure:
 
