@@ -15,7 +15,7 @@ Both will return the Config Service Instance. Of course you need to know each Se
 - **view**: View Service
 - **wp**: WordPress Service, almost useless now
 
-If you create a new Service, it can be retrieved using its own identifier. ``get`` method will return null if the required object is not into the Container.
+If you create a new Service, it can be retrieved using its own identifier. ``get`` method will return ``null`` if the required object isn't into the Container.
 
 ## Create Objects
 
@@ -50,3 +50,13 @@ If you need the plugin root path for any reason, you can retrieve it from the Ap
 ```php
 $path = app()->getRootPath();
 ```
+
+## Check plugin status
+
+If you need to check whether the plugin has been fully bootstrapped or not, you can use:
+
+```php
+$status = app()->isLoaded();
+```
+
+In this way, you can avoid the execution of something that should be executed just one time.
