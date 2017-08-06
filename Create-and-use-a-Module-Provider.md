@@ -9,7 +9,7 @@ Let's use our beautiful ``HelloModule`` as example. Want to use it on other proj
 
 ```
 HelloComposerPackage
-│   composer.json
+│    composer.json
 └─── src
       └─── modules
              └─── Hello
