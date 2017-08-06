@@ -59,4 +59,4 @@ If you need to check whether the plugin has been fully bootstrapped or not, you 
 $status = app()->isLoaded();
 ```
 
-In this way, you can avoid the execution of something that should be executed just one time.
+In this way, you can avoid the execution of something that should be executed just one time. The flag is set to ``true`` only after that all the ModuleProviders have been loaded.
