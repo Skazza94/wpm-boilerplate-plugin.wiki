@@ -32,6 +32,39 @@ In this case, we have a ``src`` folder which contains ``modules`` and ``services
 ...
 ```
 
-### How they work
-If you open the ``services`` folder, you'll see a ``ModuleProviders`` subfolder, which contains the ``DefaultModuleProvider`` class. This is the class which makes the framework able to load the Modules from the ``modules`` folder.
+Keep in mind the modules namespace, it'll be used later.
 
+### How it works
+If you open the ``services`` folder, you'll see a ``ModuleProviders`` subfolder, which contains the ``DefaultModuleProvider`` class. This is the class which makes the framework able to load the Modules from the ``modules`` folder. This class extends ``WPModular\Foundation\Modules\ModuleProvider`` and implements all its abstract methods.
+
+Methods that must me implemented are:
+
+- **register()**
+- **usesNamespace()**
+- **usesFolder()**
+
+This provider is then registered into ``config/hooker.php`` file. There's a ``providers`` array which contains the default provider class name reference.
+
+```php
+<?php
+
+namespace WPModular\ModuleProviders;
+
+use WPModular\Foundation\Modules\ModuleProvider;
+
+class DefaultModuleProvider extends ModuleProvider
+{
+    public function register()
+    {}
+
+    public function usesNamespace()
+    {
+        return 'WPModular\\Modules';
+    }
+
+    public function usesFolder()
+    {
+        return $this->app->getRootPath() . DIRECTORY_SEPARATOR . 'modules';
+    }
+}
+```
