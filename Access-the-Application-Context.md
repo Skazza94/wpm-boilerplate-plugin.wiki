@@ -15,7 +15,7 @@ Will return the Application Context instance, from where you can call its method
 
 **$app attribute**
 
-Both Modules and Services save an ``$app`` private attribute in their class which holds the Application Context reference. This is instantiated when the object is created.
+Both Modules and Services save an ``$app`` private attribute in their class which holds the Application Context reference. This is passed as parameter to the object constructor.
 
 Inside a Service/Module instance you can do:
 ```php
