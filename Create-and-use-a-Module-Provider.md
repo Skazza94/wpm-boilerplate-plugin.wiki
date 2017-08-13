@@ -43,6 +43,8 @@ Methods that must be implemented are:
 - **usesNamespace()**: this method must return the modules' base namespace declared in the ``composer.json`` file
 - **usesFolder()**: this method must return the root path where the modules are located
 
+### Create the Module Provider
+
 This is how the ``HelloModuleProvider`` should be, we'll put it into the ``src/Services/ModuleProviders`` folder of our Composer package:
 
 ```php
@@ -71,6 +73,7 @@ class HelloModuleProvider extends ModuleProvider
     }
 }
 ```
+### Register the Module Provider
 
 Providers are then registered into ``config/hooker.php`` file. There's a ``providers`` array which already contains the default provider class name reference (if you want, you can also disable the default ``modules`` folder by deleting this entry from the array).
 
