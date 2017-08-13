@@ -39,7 +39,7 @@ If you open the ``services`` folder in the boilerplate project, you'll see a ``M
 
 Methods that must be implemented are:
 
-- **register()**: this method can be used to do whatever you want before the modules are hooked. For example you can use it to register new Services into the Application Context or add some cron intervals or register Singletons into the Container
+- **register()**: this method can be used to do whatever you want before the modules are hooked. For example you can use it to register new Services into the Application Context or add some cron intervals or register Singletons into the Container. This method is called before the Provider boot, so use it to register stuff to use elsewhere
 - **usesNamespace()**: this method must return the modules' base namespace declared in the ``composer.json`` file
 - **usesFolder()**: this method must return the root path where the modules are located
 
