@@ -73,7 +73,7 @@ In the following section, all supported hooks are explained, with all supported 
 ```
 - ``id``: script identifier, will we be used to populate the id HTML tag (required)
 - ``url``: script path, which will automatically start from the plugin's root folder (required)
-- ``dependencies``: array with all the script dependencies. They should be registered by other hooks before of the script that will use them (optional)
+- ``dependencies``: array with all the script dependencies. They should be registered by other hooks before the script that will use them (optional)
 - ``pages``: array which holds where we want to print the script (optional, default ``frontend``. But only ``frontend``, ``admin``, ``login`` values are allowed)
 - ``infooter``: boolean used if we want to enqueue the script before ``</body>`` instead of in the ``<head>`` (optional, default ``false``)
 
