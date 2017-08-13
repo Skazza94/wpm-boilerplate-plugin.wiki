@@ -35,36 +35,57 @@ In this case, we have a ``src`` folder which contains ``modules`` and ``services
 Keep in mind the modules namespace, it'll be used later.
 
 ### How it works
-If you open the ``services`` folder, you'll see a ``ModuleProviders`` subfolder, which contains the ``DefaultModuleProvider`` class. This is the class which makes the framework able to load the Modules from the ``modules`` folder. This class extends ``WPModular\Foundation\Modules\ModuleProvider`` and implements all its abstract methods.
+If you open the ``services`` folder in the boilerplate project, you'll see a ``ModuleProviders`` subfolder, which contains the ``DefaultModuleProvider`` class. This is the class which makes the framework able to load the Modules from the ``modules`` folder. This class extends ``WPModular\Foundation\Modules\ModuleProvider`` and implements all its abstract methods.
 
-Methods that must me implemented are:
+Methods that must be implemented are:
 
-- **register()**
-- **usesNamespace()**
-- **usesFolder()**
+- **register()**: this method can be used to do whatever you want before the modules are hooked. For example you can use it to register new Services into the Application Context or add some cron intervals or register Singletons into the Container
+- **usesNamespace()**: this method must return the modules' base namespace declared in the ``composer.json`` file
+- **usesFolder()**: this method must return the root path where the modules are located
 
-This provider is then registered into ``config/hooker.php`` file. There's a ``providers`` array which contains the default provider class name reference.
+This is how the ``HelloModuleProvider`` should be, we'll put it into the ``src/Services/ModuleProviders`` folder of our Composer package:
 
 ```php
 <?php
 
-namespace WPModular\ModuleProviders;
+namespace Acme\Services\ModuleProviders;
 
 use WPModular\Foundation\Modules\ModuleProvider;
 
-class DefaultModuleProvider extends ModuleProvider
+class HelloModuleProvider extends ModuleProvider
 {
     public function register()
-    {}
+    {
+      /* Register a random singleton! */
+      $this->app->singleton('mySingleton', MyClass::class); /* $this->app is also available here. */
+    }
 
     public function usesNamespace()
     {
-        return 'WPModular\\Modules';
+        return 'Acme\\Modules';
     }
 
     public function usesFolder()
     {
-        return $this->app->getRootPath() . DIRECTORY_SEPARATOR . 'modules';
+        return dirname(dirname(dirname(__FILE__))) . DIRECTORY_SEPARATOR . 'modules';
     }
 }
 ```
+
+Providers are then registered into ``config/hooker.php`` file. There's a ``providers`` array which already contains the default provider class name reference (if you want, you can also disable the default ``modules`` folder by deleting this entry from the array).
+
+Let's register our ``HelloModuleProvider`` into the plugin, after installing the Composer package:
+
+```php
+<?php
+
+return array(
+    'config_name' => 'config',
+    'config_format' => 'yml',
+    'providers' => array(
+        \WPModular\ModuleProviders\DefaultModuleProvider::class,
+        \Acme\Services\ModuleProviders\HelloModuleProvider::class,
+    ),
+);
+```
+That's it! Now also Modules from the Hello Composer Package will be registered into the plugin!
