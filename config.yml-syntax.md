@@ -129,6 +129,6 @@ In the following section, all supported hooks are explained, with all supported 
 
 - Almost the same as an action hook:
   - ``type`` is ``cron``
-  - Each ``tags`` entry has an ``interval`` property: how often the event should reoccur (required, valid values ``hourly``, ``twicedaily``, ``daily``)
+  - Each ``tags`` entry must have an ``interval`` property: how often the event should reoccur (required, valid values ``hourly``, ``twicedaily``, ``daily``)
       - Valid values can be followed by a `` @ HH:mm`` (24h format) which is when execute the cron for the first time. If omitted, current timestamp will be used.   
       - New intervals can be registered in the Cron Manager, using this function.
