@@ -7,14 +7,14 @@ For example:
 ```php
 <?php
 /* myconfig.php */
-return array(
-  'a' => array(
+return [
+  'a' => [
     'z' => 101,
-  ),
+  ],
   'b' => 'xyz',
   'c' => 1337,
   /* And so on... */
-);
+];
 ```
 
 ## Services Methods
