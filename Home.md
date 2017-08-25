@@ -10,5 +10,6 @@ Welcome to the WordPress Modular wiki!
   * [Create and use a Module Provider](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Create-and-use-a-Module-Provider)
 
 ### **Services**
-  * Use WPM services (functions and helpers)
+  * [Use WPM services](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Use-WPM-Services)
+    * [Config Service](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Config-Service)
   * Create a new Service
