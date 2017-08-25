@@ -17,7 +17,7 @@ return [
 ];
 ```
 
-## Services Methods
+## Service Methods
 
 ### mixed get($configString)
 
