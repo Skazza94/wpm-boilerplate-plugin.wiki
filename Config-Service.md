@@ -26,7 +26,7 @@ As the name suggests, this method will return a value from a specified configura
 ```php
 $value = app('config')->get('myconfig.a.z');
 ```
-Will return ``101``. First member of the "dotted notation" should be the name of the PHP file (without ``.php`` extension). After that, "key-path" should follow. Subfolders are not supported, so everything must be into the ``config`` path.
+Will return ``101``. First member of the "dotted notation" should be the name of the PHP file (without ``.php`` extension). After that, "key path" should follow. Subfolders are not supported, so everything must be into the ``config`` path.
 
 If only the PHP configuration filename is passed, this method will work as the ``all`` method.
 
