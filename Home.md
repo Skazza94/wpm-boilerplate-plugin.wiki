@@ -13,4 +13,5 @@ Welcome to the WordPress Modular wiki!
   * [Use WPM services](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Use-WPM-Services)
     * [Config Service](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Config-Service)
     * [Cache Service](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Cache-Service)
+    * [Environment Service](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Environment-Service)
   * Create a new Service
