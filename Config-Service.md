@@ -21,8 +21,9 @@ return [
 
 ### mixed get(string $configString)
 
-As the name suggests, this method will return a value from a specified configuration file. ``$configString`` is a "dotted notation" of the path that the function should do to retrieve the value, starting from the ``config`` folder. For example, using the configuration file described above:
+As the name suggests, this method will return a value from a specified configuration file. ``$configString`` is a "dotted notation" of the path that the function should do to retrieve the value, starting from the ``config`` folder. 
 
+Example, using the configuration file described above:
 ```php
 $value = app('config')->get('myconfig.a.z');
 ```
@@ -34,6 +35,17 @@ If only the PHP configuration filename is passed, this method will work as the `
 
 Checks if a configuration file has a value, specified by the ``$configString`` parameter (which is the same "dotted notation" of the ``get`` method).
 
+Example:
+```php
+app('config')->has('myconfig.a.z'); /* will return true */
+app('config')->has('myconfig.a.y'); /* will return false */
+```
 ### mixed all(string $config)
 
 Retrieves all the values of a configuration file, which is specified by the ``$config`` parameter.
+
+Example:
+
+```php
+app('config')->all('myconfig'); /* will return all the array described above */
+```
