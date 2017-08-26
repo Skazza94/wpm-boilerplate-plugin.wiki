@@ -20,9 +20,9 @@ $use_cache = app('env')->get('USE_CACHE'); /* will return true or false */
 
 ### void set(string $key, string $value)
 
-Adds a new ``$value`` to the environment, associated with a specific ``$key``. This is not recommended to use, but it has been added for interface-coherence.
+Adds a new ``$value`` to the environment, associated with a specific ``$key``. This is not recommended to use, but it has been added for interface coherence.
 
 Example:
 ```php
-app('env')->set('ANOTHER_CACHE', 5);
+app('env')->set('MY_CACHE_MINS', 5);
 ```
