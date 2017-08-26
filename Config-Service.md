@@ -19,7 +19,7 @@ return [
 
 ## Service Methods
 
-### mixed get($configString)
+### mixed get(string $configString)
 
 As the name suggests, this method will return a value from a specified configuration file. ``$configString`` is a "dotted notation" of the path that the function should do to retrieve the value, starting from the ``config`` folder. For example, using the configuration file described above:
 
@@ -30,10 +30,10 @@ Will return ``101``. First member of the "dotted notation" should be the name of
 
 If only the PHP configuration filename is passed, this method will work as the ``all`` method.
 
-### boolean has($configString)
+### boolean has(string $configString)
 
 Checks if a configuration file has a value, specified by the ``$configString`` parameter (which is the same "dotted notation" of the ``get`` method).
 
-### mixed all($config)
+### mixed all(string $config)
 
 Retrieves all the values of a configuration file, which is specified by the ``$config`` parameter.
