@@ -1,5 +1,5 @@
 ## Introduction
-WPM comes with a bunch of Services, which will help you to easily "talk" with configuration files, filesystem, environment and so on. They give you a lot of useful things that a plugin surely needs!
+WPM comes with a bunch of Services, which will help you to do a lot of useful things that a plugin surely needs! (for example: configuration files, templates engine, localization, and so on)
 
 ## Access Services
 
