@@ -13,7 +13,6 @@ Both will return the Config Service Instance. Of course you need to know each Se
 - **l10n**: Localization Service
 - **url**: Url Service, WordPress specific
 - **view**: View Service
-- **wp**: WordPress Service, almost useless now
 
 If you create a new Service, it can be retrieved using its own identifier. ``get`` method will return ``null`` if the required object isn't into the Container.
 
