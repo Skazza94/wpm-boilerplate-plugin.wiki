@@ -1,0 +1,1 @@
+Since, we're using WordPress in background, it already has a strong localization engine.
