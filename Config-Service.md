@@ -1,6 +1,6 @@
 In WPM, configuration files are located into the ``config`` path. You can add whatever configuration file you want, they're all accessible through the Config Service.
 
-Basically a configuration file is a PHP file, and should return an array with all the desired values that you want to store.
+Basically, a configuration file is a PHP file, and should return an array with all the desired values that you want to store.
 
 For example:
 
