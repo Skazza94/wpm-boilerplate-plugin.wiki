@@ -43,4 +43,4 @@ Example, using the configuration above:
 $fs = app('filesystem')->storage('var_filesystem');
 ```
 
-Now that we have a ``Flysystem\Filesystem`` instance, you can use its public methods, which are described [here](https://flysystem.thephpleague.com/api/).
+Now that we have a ``Flysystem\Filesystem`` instance into the ``$fs`` variable, you can call its public methods, which are described [here](https://flysystem.thephpleague.com/api/).
