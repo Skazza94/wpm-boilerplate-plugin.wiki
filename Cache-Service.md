@@ -1,11 +1,15 @@
 WPM uses Symfony's [Cache](https://symfony.com/doc/current/components/cache.html) to handle a filesystem-based cache, which is located into the ``cache`` folder.
 
-Default cache namespace is ``wpm``, but this can be edited into the ``config/wp_modular.php`` file:
+Default cache configuration can be found into the ``config/wp_modular.php`` file:
 
 ```php
 /* ... */
 'cache' => array(
-  'namespace' => 'wpm', /* Edit this to change the namespace */
+  'namespace' => 'wpm', /* Cache Namespace (subfolder of the 'cache' folder), feel free to change it */
+  'ttl' => 0, /* Default lifetime (in seconds) for cache items that do not define their own lifetime, with a value 0 causing items to be stored indefinitely */
+  'path' => 'cache', /* Default plugin path where cache is stored, you can change it here */
+  'expires' => 90 /* Default cache minutes for some WPM elements (views, YML files, ...) */
+),
 /* ... */
 ```
 
