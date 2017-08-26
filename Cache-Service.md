@@ -17,7 +17,7 @@ Only one extra method has been added:
 
 ### void remember(string $key, int $ttl, callable $callback)
 
-Retrieves an item from the cache, specified by a ``$key``, but if the item doesn't exist, the ``$callback`` passed to the method will be executed and its result will be placed in the cache for a ``$ttl`` minutes.
+Retrieves an item from the cache, specified by a ``$key``, but if the item doesn't exist, the ``$callback`` passed to the method will be executed and its result will be placed in the cache for ``$ttl`` minutes.
 
 Example: 
 ```php
