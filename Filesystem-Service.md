@@ -6,7 +6,7 @@ The Filesystem Service has been designed to simply the declaration and creation 
 
 First of all, if you want to access a new filesystem, you should declare it into the ``config/filesystem.php`` file. 
 
-If you open it, there's already an entry, which is linked to the plugin's path and it's used by WPM to scan through its files.
+If you open it, there's already a ``plugin`` entry, which is linked to the plugin's root path and it's used by WPM to scan through its files.
 
 But now, let's declare our new filesystem!
 
