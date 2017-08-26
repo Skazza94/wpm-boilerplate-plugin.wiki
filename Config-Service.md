@@ -45,7 +45,6 @@ app('config')->has('myconfig.a.y'); /* will return false */
 Retrieves all the values of a configuration file, which is specified by the ``$config`` parameter.
 
 Example:
-
 ```php
 app('config')->all('myconfig'); /* will return all the array described above */
 ```
