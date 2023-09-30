@@ -12,9 +12,9 @@ plugin
 ... other folders
 ```
 
-Inside this folder, we'll create a single ``HelloModule`` class for this Module, but you can create as many classes as you need, and also split them in subfolders of the ``Hello`` folder for more organization.
+Inside this folder, we will create a single ``HelloModule`` class for this Module, but you can create as many classes as you need, and also split them in subfolders of the ``Hello`` folder for more organization.
 
-All those classes dont't have any sign of WordPress hooks.
+All those classes do not have any sign of WordPress hooks.
 
 ```php
 <?php
