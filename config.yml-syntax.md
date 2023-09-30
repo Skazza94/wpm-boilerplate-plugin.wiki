@@ -1,6 +1,8 @@
 After [creating Module objects](https://github.com/Skazzino/wpm-boilerplate-plugin/wiki/Create-a-Module), we need to create the ``config.yml`` file. 
 
-This file will contain all WordPress hooks using a dichiarative approach, which is more flexible. YAML file is an array of hooks (so, remember the ``-``).
+This file will contain all WordPress hooks using a dichiarative approach, which is more flexible. 
+
+YAML file is an array of hooks.
 
 ## config.yml supported hooks
 
@@ -10,7 +12,7 @@ In the following section, all supported hooks are explained, with all supported 
 ```yaml
 - type: "action"
   handler:
-    class: "Hello\\HelloModule" #Don't include the WPModular\Modules namespace.
+    class: "Hello\\HelloModule" # Do not include the WPModular\Modules namespace.
     method: "printHello"
     properties:
       - "Skazza"
@@ -39,7 +41,7 @@ In the following section, all supported hooks are explained, with all supported 
   #... same as action
 ```
 
-- Only ``type`` changes, everything else is the same as an action hook
+- Only ``type`` changes, everything else is the same as an action hook.
 
 ### Add a Shortcode (add_shortcode)
 ```yaml
@@ -90,7 +92,7 @@ In the following section, all supported hooks are explained, with all supported 
     - "bootstrap"
   media: "all"
 ```
-- Same as a script hook, the main difference is the ``media`` property: the media for which this stylesheet has been defined. Accepts media types like ``all``, ``print`` and ``screen``, or media queries like ``(orientation: portrait)`` and ``(max-width: 640px)`` (optional, default ``all``)
+- Same as a `script` hook, the main difference is the ``media`` property: the media for which this stylesheet has been defined. Accepts media types like ``all``, ``print`` and ``screen``, or media queries like ``(orientation: portrait)`` and ``(max-width: 640px)`` (optional, default ``all``)
 
 ### Do an action on plugin's activation
 ```yaml
@@ -101,7 +103,7 @@ In the following section, all supported hooks are explained, with all supported 
   # .. or Procedural Way ..
 ```
 
-- Almost the same as an action hook. Except for the ``tags`` property
+- Almost the same as an `action` hook. Except for the ``tags`` property
 - Only ``type`` and ``handler`` are required here
 
 ### Do an action on plugin's deactivation
