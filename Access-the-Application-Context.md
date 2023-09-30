@@ -1,6 +1,6 @@
 The Application Context holds all the Services/Modules instances using a Container.
 
-It's immediately created when the plugin is loaded and it can be used to get/register Services or instantiate your own objects into the Container, which will manage the lifecycle of them.
+It is immediately created when the plugin is loaded and it can be used to get/register Services or instantiate your own objects into the Container, which will manage the lifecycle of them.
 
 ### Access the Application Context Instance
 
