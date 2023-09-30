@@ -14,7 +14,7 @@ Both will return the Config Service Instance. Of course you need to know each Se
 - **url**: Url Service, WordPress specific
 - **view**: View Service
 
-If you create a new Service, it can be retrieved using its own identifier. ``get`` method will return ``null`` if the required object isn't into the Container.
+If you create a new Service, it can be retrieved using its own identifier. ``get`` method will return ``null`` if the required object is not instantiated into the Container.
 
 ## Create Objects
 
@@ -22,7 +22,7 @@ You can easily create objects, which are inserted into the Container and lazy lo
 
 ### create($className, $arguments)
 
-This will create a new object instance. ``$arguments`` is passed to the class constructor, and it can be both a single value or an array of values. Example:
+This will create a new object instance. ``$arguments`` parameter is passed to the class constructor, and it can be both a single value or an array of values. Example:
 
 ```php
 $obj = app()->create(MyClass::class, 1);
@@ -32,7 +32,7 @@ $obj = app()->create(MyClass::class, [1, 2, 3]);
 
 ### singleton($id, $className, $arguments)
 
-This will create a new object instance, exactly **ONE** for this object will be in the Container. If it's already present, it won't be re-instantiated and the older instance will be returned. The ``$id`` is an unique identifier for this object. ``$arguments`` is passed to the class constructor, and it can be both a single value or an array of values. Example:
+This will create a new object instance, exactly **ONE** instance of this object will be in the Container. If it is already present, it will not be re-instantiated and the older instance will be returned. The ``$id`` is an unique identifier for this object. ``$arguments`` parameter is passed to the class constructor, and it can be both a single value or an array of values. Example:
 
 ```php
 $obj = app()->singleton('obj1', MyClass::class, 1);
@@ -58,4 +58,4 @@ If you need to check whether the plugin has been fully bootstrapped or not, you 
 $status = app()->isLoaded();
 ```
 
-In this way, you can avoid the execution of something that should be executed just one time. The flag is set to ``true`` only after that all the ModuleProviders have been loaded.
+In this way, you can avoid the execution of something that should be executed just one time. The flag is set to ``true`` only after that all the `ModuleProviders` have been loaded.
